@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+    <h1>Your Cart</h1>
+</div>
+
+<!-- CENTER CONTAINER -->
+<div class="cart-container">
+
+    <div id="cartBox" class="cart-box"></div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let box = document.getElementById("cartBox");
+let total = 0;
+
+if(cart.length === 0){
+box.innerHTML = `<p class="empty">Your cart is empty</p>`;
+}else{
+
+cart.forEach((c)=>{
+total += c.price;
+
+box.innerHTML += `
+<div class="cart-item">
+    <span>${c.name}</span>
+    <span>Rs ${c.price}</span>
+</div>
+`;
+});
+
+box.innerHTML += `
+<div class="total-box">Total: Rs ${total}</div>
+
+<button class="checkout-btn" onclick="order()">
+Checkout on WhatsApp
+</button>
+`;
+}
+
+function order(){
+let msg="Order:%0A";
+cart.forEach((c,i)=>{
+msg += `${i+1}. ${c.name} - Rs ${c.price}%0A`;
+});
+window.open("https://wa.me/923338181082?text="+msg);
+}
+</script>
+
+</body>
+</html>
